@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny Patch — a little garden game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="coins" id="coins">40 🪙</span>
+  <span class="day-label" id="day-label">Day 1/10 · 春天 Spring</span>
+  <span class="weather-label" id="weather-label">☀ Sunny</span>
+  <span class="spacer"></span>
+  <span id="score-label">Earned: 0 🪙 · Harvested: 0</span>
+</header>
+
+<div class="layout">
+  <div class="stage">
+    <canvas id="garden" width="880" height="512"></canvas>
+    <div class="message" id="message"></div>
+  </div>
+
+  <aside class="sidebar">
+    <section class="panel">
+      <h2>📅 Season calendar</h2>
+      <div id="calendar"></div>
+    </section>
+
+    <section class="panel">
+      <h2>🧰 Tools</h2>
+      <div class="tool-row">
+        <button class="tool-button selected" data-tool="hand">✋ Hand<small>harvest · H</small></button>
+        <button class="tool-button" data-tool="water">🚿 Water can<small>water · W</small></button>
+        <button class="tool-button" data-tool="shovel">🪏 Shovel<small>clear · X</small></button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>🧺 Harvest basket</h2>
+      <div id="basket"></div>
+      <div class="basket-value" id="basket-value">Basket value: 0 🪙</div>
+      <button class="action-button sell" id="sell-button" data-action="sell">Sell harvest</button>
+    </section>
+
+    <section class="panel">
+      <button class="action-button" data-action="end-day">🌙 End the day (Enter)</button>
+      <p class="hints">
+        Plant a seed, water it, harvest when it glows. Rain waters for free.
+        Click aphids to squash them. Keys: <b>1–5</b> seeds · <b>W</b> water ·
+        <b>H</b> hand · <b>X</b> shovel · <b>S</b> sell · <b>Enter</b> end day.
+      </p>
+    </section>
+  </aside>
+</div>
+
+<section class="panel seed-strip">
+  <h2>🌱 Seed shelf — click a seed to plant it</h2>
+  <div id="seed-shelf"></div>
+</section>
+
+<div class="overlay" id="title-screen">
+  <div class="overlay-card">
+    <div class="big-emoji">🌻🥕🍓</div>
+    <h1>Sunny Patch</h1>
+    <p>
+      A little garden game. You have 30 days — spring, summer and autumn —
+      a patch of empty beds, and 40 coins. Plant seeds, water them, chase
+      off the aphids, and sell your harvest. Strawberries love spring,
+      tomatoes love summer, pumpkins love autumn: plant with the season
+      and every crop pays double.
+    </p>
+    <button class="action-button" data-action="start">🌱 Start planting</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="game-over">
+  <div class="overlay-card">
+    <div class="big-emoji">🧺🎉</div>
+    <h1>Autumn is over!</h1>
+    <p>Three seasons of sun, rain and mud — here is how your garden did:</p>
+    <div class="stats">
+      <div>🪙 Coins in pocket: <b id="final-coins">0 🪙</b></div>
+      <div>🥕 Crops harvested: <b id="final-harvest">0</b></div>
+      <div>💰 Total earned: <b id="final-earned">0 🪙</b></div>
+      <div>🐞 Aphids squashed: <b id="final-pests">0</b></div>
+    </div>
+    <button class="action-button" data-action="again">🌻 Play again</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
